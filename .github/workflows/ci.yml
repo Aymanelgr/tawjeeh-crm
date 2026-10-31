@@ -35,7 +35,7 @@ jobs:
       REDIS_URL: redis://localhost:6379/15
       PUBLIC_URL: http://testserver
       AI_ENABLED: "false"
-      UPLOAD_DIR: ${{ runner.temp }}/tawjeeh-test-uploads
+      UPLOAD_DIR: /tmp/tawjeeh-test-uploads
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
