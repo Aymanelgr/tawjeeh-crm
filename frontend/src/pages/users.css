@@ -1,0 +1,134 @@
+.role-policy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.role-policy {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: .9rem;
+  min-height: 150px;
+  padding: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.role-policy::after {
+  content: "";
+  position: absolute;
+  right: -34px;
+  bottom: -44px;
+  width: 110px;
+  height: 110px;
+  border: 18px solid var(--blue-soft);
+  border-radius: 50%;
+  opacity: .72;
+}
+
+.role-policy.role-manager::after { border-color: color-mix(in srgb, #7c5ce7 11%, var(--surface)); }
+.role-policy.role-sales_agent::after { border-color: var(--teal-soft); }
+.role-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  font-size: .78rem;
+  font-weight: 820;
+}
+.role-manager .role-mark { color: #7251d4; background: color-mix(in srgb, #7c5ce7 11%, var(--surface)); }
+.role-sales_agent .role-mark { color: var(--teal); background: var(--teal-soft); }
+.role-policy small { display: block; margin: .05rem 0 .4rem; font-size: .63rem; font-weight: 720; letter-spacing: .04em; text-transform: uppercase; }
+.role-policy h2 { font-size: .98rem; }
+.role-policy p { position: relative; z-index: 1; margin: .42rem 0 0; color: var(--muted); font-size: .75rem; line-height: 1.55; }
+
+.user-editor,
+.password-reset-panel { margin-bottom: 1rem; border-color: color-mix(in srgb, var(--blue) 20%, var(--line)); box-shadow: var(--shadow-sm); }
+.password-reset-panel form { display: grid; gap: 1rem; }
+.password-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; }
+.password-field .button { min-width: 92px; }
+.password-field + small { font-size: .65rem; font-weight: 500; }
+
+.users-table .panel-header { padding-inline: 1.2rem; }
+.table-user { display: flex; align-items: center; gap: .7rem; }
+.table-user > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  font-size: .72rem;
+  font-weight: 780;
+}
+.table-user strong,
+.table-user small { display: block; }
+.table-user strong { color: var(--ink); font-size: .78rem; }
+.table-user small { max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+.role-badge,
+.first-login-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: .3rem .58rem;
+  border-radius: 8px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  font-size: .63rem;
+  font-weight: 760;
+}
+.role-badge-manager { color: #7251d4; background: color-mix(in srgb, #7c5ce7 11%, var(--surface)); }
+.role-badge-sales_agent { color: var(--teal); background: var(--teal-soft); }
+.first-login-badge { color: var(--warning); background: color-mix(in srgb, var(--warning) 10%, var(--surface)); }
+.table-actions { display: flex; align-items: center; gap: .3rem; }
+.table-actions .button { min-height: 31px; padding: .38rem .58rem; font-size: .68rem; }
+
+@media (max-width: 1050px) {
+  .role-policy-grid { grid-template-columns: 1fr; }
+  .role-policy { min-height: auto; }
+}
+
+@media (max-width: 640px) {
+  .password-field { grid-template-columns: 1fr; }
+  .password-field .button { width: 100%; }
+}
+
+.password-request-panel { margin-bottom: 1rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--warning) 26%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--warning) 5%, var(--surface)); box-shadow: var(--shadow-sm); }
+
+.password-request-heading { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 1rem; padding: 1.25rem; }
+
+.password-request-heading .eyebrow { margin-bottom: .3rem !important; color: var(--warning) !important; }
+
+.password-request-heading h2 { font-size: 1.15rem; }
+
+.password-request-heading p:last-child { margin: .35rem 0 0; color: var(--muted); font-size: .78rem; }
+
+.password-request-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--warning); background: color-mix(in srgb, var(--warning) 13%, var(--surface)); font-size: 1.05rem; font-weight: 850; }
+
+.password-request-list { border-top: 1px solid color-mix(in srgb, var(--warning) 17%, var(--line)); }
+
+.password-request-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+
+.password-request-item:last-child { border-bottom: 0; }
+
+.password-request-user strong, .password-request-user small { display: block; }
+
+.password-request-user strong { color: var(--ink); font-size: .86rem; }
+
+.password-request-user small { margin-top: .25rem; font-size: .69rem; }
+
+.password-request-actions { display: flex; align-items: center; gap: .4rem; }
+
+.password-request-actions .button { min-height: 36px; padding: .5rem .75rem; font-size: .72rem; }
+
+@media (max-width: 680px) { .password-request-item { align-items: stretch; flex-direction: column; } .password-request-actions { align-items: stretch; flex-direction: column; } }
